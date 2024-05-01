@@ -7,8 +7,8 @@
   },
   "scripts": {
     "lint": "eslint .",
-    "start": "concurrently -c -k \"nodemon server/server.js\" \"cd client && ember serve\"",
-    "dev": "nodemon server/server.js",
+    "start": "node init && concurrently -c -k \"nodemon server/server.js\" \"cd client && ember serve\"",
+    "dev": "node init && nodemon server/server.js",
     "posttest": "npm run lint",
     "test": "export NODE_ENV=test && mocha test/*test.js",
     "test:windows": "set NODE_ENV=test && mocha test/*test.js",
